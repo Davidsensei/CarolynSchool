@@ -151,3 +151,62 @@ if (document.readyState === 'loading') {
 } else {
   initHeroCarousel();
 }
+
+// --- News & Teacher Messages ---
+const initNews = async () => {
+  const newsList = document.getElementById('news-list');
+  if (!newsList) return;
+
+  try {
+    const response = await fetch('news.json');
+    if (!response.ok) throw new Error('Could not load news');
+
+    const newsItems = await response.json();
+    newsList.replaceChildren();
+
+    newsItems.forEach(item => {
+      const article = document.createElement('article');
+      article.className = 'news__item';
+
+      const category = document.createElement('span');
+      category.className = 'news__category';
+      category.textContent =
+        item.category === 'school'
+          ? 'お知らせ'
+          : '先生からのメッセージ';
+
+      const date = document.createElement('p');
+      date.className = 'news__date';
+      date.textContent = item.date;
+
+      const title = document.createElement('h3');
+      title.className = 'news__title';
+      title.textContent = item.title;
+
+      const body = document.createElement('p');
+      body.className = 'news__body';
+      body.textContent = item.body;
+
+      article.append(category, date, title, body);
+
+      if (item.signoff) {
+        const signoff = document.createElement('p');
+        signoff.className = 'news__signoff';
+        signoff.textContent = item.signoff;
+        article.append(signoff);
+      }
+
+      newsList.append(article);
+    });
+
+  } catch (error) {
+    console.error('News loading error:', error);
+    newsList.textContent = 'お知らせを読み込めませんでした。';
+  }
+};
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initNews);
+} else {
+  initNews();
+}
