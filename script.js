@@ -171,7 +171,7 @@ const initNews = async () => {
       const category = document.createElement('span');
       category.className = 'news__category';
       category.textContent =
-        item.category === 'school'
+        item.category === 'notice'
           ? 'お知らせ'
           : '先生からのメッセージ';
 
