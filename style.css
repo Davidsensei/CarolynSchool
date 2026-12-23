@@ -1276,3 +1276,24 @@ background: var(--blue-deep);
     padding: 26px 22px;
   }
 }
+/* News archive link */
+.news__archive-link {
+  text-align: center;
+  margin-top: 32px;
+}
+
+.news__archive-link a {
+  display: inline-block;
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 10px 20px;
+  border: 1px solid var(--blue);
+  border-radius: 30px;
+  transition: all 0.25s ease;
+}
+
+.news__archive-link a:hover {
+  background: var(--blue);
+  color: #ffffff;
+}
