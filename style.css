@@ -427,6 +427,84 @@ background: var(--blue-deep);
 .highlight-card p strong { color: var(--blue-deep); }
 
 /* ================================================
+   NEWS & TEACHER MESSAGES
+   ================================================ */
+.news {
+  padding: 64px 0;
+  background: var(--bg-white);
+}
+
+.news__list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.news__item {
+  background: #f7f9fd;
+  border: 1px solid #e2eaf8;
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.news__item:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-3px);
+}
+
+.news__category {
+  display: inline-block;
+  background: #e8f0ff;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+
+.news__date {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.news__title {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--blue-deep);
+  margin-bottom: 12px;
+}
+
+.news__body {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.news__signoff {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--blue);
+  margin-top: 16px;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+  .news__list {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .news__item {
+    padding: 24px;
+  }
+}
+
+/* ================================================
    ABOUT
    ================================================ */
 .about { padding: var(--section-py) 0; }
