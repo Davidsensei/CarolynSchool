@@ -164,7 +164,7 @@ const initNews = async () => {
     const newsItems = await response.json();
     newsList.replaceChildren();
 
-    newsItems.forEach(item => {
+    newsItems.slice(0, 4).forEach(item => {
       const article = document.createElement('article');
       article.className = 'news__item';
 
