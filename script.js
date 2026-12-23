@@ -154,7 +154,9 @@ if (document.readyState === 'loading') {
 
 // --- News & Teacher Messages ---
 const initNews = async () => {
-  const newsList = document.getElementById('news-list');
+  const newsList =
+  document.getElementById('news-list') ||
+  document.getElementById('news-archive-list');
   if (!newsList) return;
 
   try {
@@ -164,7 +166,11 @@ const initNews = async () => {
     const newsItems = await response.json();
     newsList.replaceChildren();
 
-    newsItems.slice(0, 4).forEach(item => {
+    const itemsToDisplay = newsList.id === 'news-list'
+  ? newsItems.slice(0, 4)
+  : newsItems;
+
+itemsToDisplay.forEach(item => {
       const article = document.createElement('article');
       article.className = 'news__item';
 
